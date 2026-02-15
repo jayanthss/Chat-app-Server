@@ -2,6 +2,7 @@ import user from "../model/userModel.js";
 import bcrypt from "bcrypt";
 import { generateRefreshToken, generateAccessToken } from "../Auth/jwt.js";
 import jwt from "jsonwebtoken";
+import { status } from "init";
 
 export const registerRoute = async (req, res, next) => {
   try {
@@ -111,6 +112,26 @@ export const getAllUsers = async (req, res, next) => {
     next(err);
   }
 };
+
+// Get search user
+
+export const searchUser = async(req,res,next)=>{
+  try{
+    const {name,currentUserId} = req.body
+
+    const users = await user.find({username:{$regex : `^${name}`},_id: { $ne: currentUserId }})
+
+    if(users.length !== 0){
+      return res.json(users)
+
+    }else{
+      return res.json(false)
+    }
+  }catch(ex){
+    console.log(`error in serach User ${ex}`);
+    next(ex)
+  }
+}
 
 // edited
 

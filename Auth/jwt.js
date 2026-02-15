@@ -6,7 +6,6 @@ config()
 
 export const jwt_auth_middleware = (req,res,next)=>{
   try{
-    console.log("jwt middlwwares");
     const user_token = req.headers.authorization
     if(!user_token){
       res.status(404).json({message:"token not found"})
@@ -23,7 +22,7 @@ export const jwt_auth_middleware = (req,res,next)=>{
 
 export const generateAccessToken = (username)=>{
   return jwt.sign({username : username},process.env.safe_key,{
-    expiresIn : "1m"
+    expiresIn : "15m"
   })
 }
 
